@@ -5,5 +5,5 @@ jobs:
        runs-on: ubuntu-latest
        steps:
          - name: Hello Github Action
-          run: echo "Hello thi is my first action"
+           run: echo "Hello thi is my first action"
 
