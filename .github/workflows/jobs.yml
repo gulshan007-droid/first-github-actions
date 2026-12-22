@@ -1,0 +1,26 @@
+name: JOBS FILE
+on: push
+jobs:
+    validate-file:
+      runs-on: Ubuntu-latest
+
+      steps:
+       - name: get-repo-code
+         run: actions/checkout@v4
+
+       - name: validate html file
+         run: test -f index.html
+
+jobs:
+    validate-file:
+      runs-on: Ubuntu-latest
+
+      steps:
+       - name: get-repo-code
+         run: actions/checkout@v4
+
+       - name: validate js file
+         run: test -f script.js
+
+
+    
