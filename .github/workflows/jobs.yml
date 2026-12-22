@@ -13,7 +13,7 @@ jobs:
 
     validate-js-file:
       runs-on: Ubuntu-latest
-
+      
       steps:
        - name: get-repo-code
          uses: actions/checkout@v4
@@ -23,7 +23,7 @@ jobs:
 
     check-code:
       runs-on: Ubuntu-latest
-
+      needs: [validate-file, validate-js-file]
       steps:
        - name: get-repo-code
          uses: actions/checkout@v4
