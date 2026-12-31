@@ -12,3 +12,5 @@ jobs:
     steps:
       - name: "bye"
         run: echo "welcome to the second bye bye"
+      - name: "intenationally-failed-step"
+        run: exit 1
