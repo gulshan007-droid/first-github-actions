@@ -1,38 +1,39 @@
 name: JOBS FILE
-on: push
+on:
+  workflow_run:
+    workflows: [Second Work Flow]
+    types:
+      - completed
 jobs:
-    validate-file:
-      runs-on: Ubuntu-latest
+  validate-file:
+    runs-on: Ubuntu-latest
 
-      steps:
-       - name: get-repo-code
-         uses: actions/checkout@v4
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
-       - name: validate html file
-         run: test -f index.html
+      - name: validate html file
+        run: test -f index.html
 
-    validate-js-file:
-      runs-on: Ubuntu-latest
-      
-      steps:
-       - name: get-repo-code
-         uses: actions/checkout@v4
+  validate-js-file:
+    runs-on: Ubuntu-latest
 
-       - name: validate js file
-         run: test -f script.js
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
-    check-code:
-      runs-on: Ubuntu-latest
-      needs: [validate-file, validate-js-file]
-      steps:
-       - name: get-repo-code
-         uses: actions/checkout@v4
+      - name: validate js file
+        run: test -f script.js
 
-       - name: validate js file
-         run: node --check script.js
+  check-code:
+    runs-on: Ubuntu-latest
+    needs: [validate-file, validate-js-file]
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
 
-       - name: validate js file
-         run: npx htmlhint index.html
+      - name: validate js file
+        run: node --check script.js
 
-
-    
+      - name: validate js file
+        run: npx htmlhint index.html

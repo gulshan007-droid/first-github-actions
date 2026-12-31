@@ -1,14 +1,14 @@
 name: Second Work Flow
-on: workflow_dispatch
+on: push
 jobs:
-   hello-job:
-      runs-on: ubuntu-latest
-      steps:
-       - name: "welcome"
-         run: echo "welcome to the second workflow"
+  hello-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "welcome"
+        run: echo "welcome to the second workflow"
 
-   bye-job:
-      runs-on: ubuntu-latest
-      steps:
-       - name: "bye"
-         run: echo "welcome to the second bye bye"
+  bye-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "bye"
+        run: echo "welcome to the second bye bye"
